@@ -2,7 +2,7 @@
 
 Yuanhongde Wang · 7 December 2026 · math.CO · [ORCID 0009-0002-0915-1481](https://orcid.org/0009-0002-0915-1481)
 
-![Zenodo DOI pending](https://img.shields.io/badge/Zenodo-DOI%20pending-lightgrey)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24940191.svg)](https://doi.org/10.5281/zenodo.24940191)
 
 [Read the preprint](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Verification record](BUILD_STATUS.txt)
 
