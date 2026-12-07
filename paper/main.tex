@@ -1,0 +1,453 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks,hyperfootnotes=false]{hyperref}
+\hypersetup{pdftitle={Linear-Surplus Ramsey Multiplicity and Exact Stability for Odd Cycles},
+  pdfauthor={Yuanhongde Wang},pdfsubject={Combinatorics (math.CO)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\fall}[2]{(#1)_{#2}}
+\newcommand{\Split}{\mathsf{split}}
+\newcommand{\Bridge}{\mathsf{bridge}}
+\newcommand{\Star}{\mathsf{star}}
+\newcommand{\Match}{\mathsf{matching}}
+\raggedbottom
+\title{Linear-Surplus Ramsey Multiplicity and\\Exact Stability for Odd Cycles}
+\author{Yuanhongde Wang\thanks{Generative AI assisted in developing the arguments,
+drafting the text, and preparing the verification code. A reproducible Python
+enumeration checks the finite classifications. Lean checks the counting
+identities. The structural argument is given in Sections~\ref{sec:structure}
+and~\ref{sec:comparison}.}\\[3pt]
+\small ORCID \href{https://orcid.org/0009-0002-0915-1481}{0009-0002-0915-1481}}
+\date{7 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the two smallest attainable numbers of monochromatic copies of an
+odd cycle $C_k$ in a red/blue coloring of $K_N$, uniformly for
+$2k-1\le N\le 2k-1+\varepsilon k$, where $\varepsilon>0$ is absolute and $k$
+is sufficiently large. Huang, Lu, Yang, and Chen determined the minimum for
+each fixed surplus. We apply their exponential estimate on a single induced
+$K_{2k-1}$ and show that every coloring below an absolute exponential bound
+consists of two monochromatic cliques with all exceptional cut edges incident
+to one vertex. The gap above the balanced split minimum is
+$(b-2)!/(b-k+1)!$, where $b=\lfloor N/2\rfloor$. A two-edge star across the
+balanced cut gives the unique second extremizer up to equivalence.
+An exhaustive enumeration gives both counts and their equality cases on
+sixteen finite hosts. At the Ramsey thresholds for $C_5,C_7,C_9$ the pairs
+are $(12,14)$, $(360,384)$, and $(20{,}160,20{,}880)$.
+\end{abstract}
+
+\section{The first two multiplicities}
+Let $X_k(\chi)$ count the monochromatic copies of $C_k$ in a red/blue edge
+coloring $\chi$ of $K_N$. A copy is a simple cycle counted by its edge set,
+with arbitrary colors on the chords. Write $M(C_k,N)$ for the minimum of
+$X_k$ and $M_2(C_k,N)$ for the smallest attainable value strictly greater
+than $M(C_k,N)$. Equivalence of colorings allows a permutation of the
+vertices and a global exchange of colors. For odd $k\ge5$, the Ramsey number
+is $r(C_k)=2k-1$ \cite{FS,Rosta}. The threshold multiplicity is
+$m(C_k)=M(C_k,2k-1)$.
+
+Conlon, Fox, Sudakov, and Wei \cite{CFSW} proved a lower bound of order
+$(ck)^k$ and conjectured that $m(C_k)=(k-1)!/2$ for all sufficiently large
+odd $k$. Huang, Lu, Yang, and Chen \cite[Theorem~7]{HLYC} proved the
+conjecture and classified the minimizers at $N=2k-1+\ell$ for every fixed
+$\ell\ge0$, with a cutoff for $k$ depending on $\ell$. We obtain a single
+cutoff for a linear range of surpluses. In that range the second
+multiplicity also determines the coloring.
+
+Throughout, put $a=\lceil N/2\rceil$, $b=\lfloor N/2\rfloor$, and
+$H_k=(k-1)!/2$. For nonnegative integers $x,r$, let $\fall{x}{r}$ count
+ordered choices of $r$ distinct elements from $x$. It is one for $r=0$ and
+zero for $r>x$. We use the same zero convention for $\binom{x}{r}$. Define
+\begin{equation}\label{eq:FD}
+ F=H_k\left(\binom ak+\binom bk\right),\qquad
+ D=\fall{b-2}{k-3}=\frac{(b-2)!}{(b-k+1)!}\qquad(b\ge k-1).
+\end{equation}
+Take two red cliques $A,B$ of orders $a,b$ with all cut edges blue. Denote
+this coloring by $\Split$. Recoloring one cut edge red gives $\Bridge$.
+Recoloring two cut edges red gives $\Star$ if their common endpoint is in
+$A$, and $\Match$ if their four endpoints are distinct. The center convention
+matters when $N$ is odd.
+
+\begin{theorem}\label{thm:window}
+There exist absolute constants $\varepsilon>0$ and $k_0$ such that for every
+odd $k\ge k_0$ and every integer $2k-1\le N\le 2k-1+\varepsilon k$,
+\[
+ M(C_k,N)=F,\qquad M_2(C_k,N)=F+D.
+\]
+Up to equivalence, the minimizers are $\Split$ and $\Bridge$ and the sole
+second extremizer is $\Star$. In particular, at $N=2k-1$ the first two
+values are $(k-1)!/2$ and $(k-1)!/2+(k-3)!$.
+\end{theorem}
+
+\begin{theorem}\label{thm:finite}
+For the sixteen pairs in Table~\ref{tab:finite}, the two smallest values
+are as listed. In every row $\Split$ and $\Bridge$ are precisely the
+minimizers up to equivalence. The last column gives every equivalence
+class attaining the second value.
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{The first two distinct counts on the finite hosts.}\label{tab:finite}
+\vspace{5pt}
+\small
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+$k$ & $N$ & $M(C_k,N)$ & $M_2(C_k,N)$ & Second extremizers\\
+\midrule
+5 & 9  & 12 & 14 & $\Star$\\
+5 & 10 & 24 & 30 & $\Star$, $\Match$\\
+5 & 11 & 84 & 90 & $\Star$\\
+5 & 12 & 144 & 152 & $\Match$\\
+5 & 13 & 324 & 333 & $\Match$\\
+5 & 14 & 504 & 514 & $\Match$\\
+5 & 15 & 924 & 935 & $\Match$\\
+5 & 16 & 1,344 & 1,356 & $\Match$\\
+5 & 17 & 2,184 & 2,197 & $\Match$\\
+5 & 18 & 3,024 & 3,038 & $\Match$\\
+\addlinespace
+7 & 13 & 360 & 384 & $\Star$\\
+7 & 14 & 720 & 840 & $\Star$\\
+7 & 15 & 3,240 & 3,360 & $\Star$\\
+7 & 16 & 5,760 & 6,120 & $\Star$\\
+\addlinespace
+9 & 17 & 20,160 & 20,880 & $\Star$\\
+9 & 18 & 40,320 & 45,360 & $\Star$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The distinction between the two types of cut-edge pairs already appears for
+$C_5$. A star admits a mixed red cycle only through its two leaves, whereas
+a matching admits a path in each clique. The two contributions agree at
+$N=10$. At $N=12$ they differ by four cycles. Section~\ref{sec:finite}
+derives these counts and gives the exhaustive lower bound.
+
+\section{An exponential bound forces a partition into cliques}\label{sec:structure}
+We first prove a structural statement for hosts of arbitrary order above
+the threshold. Write $k=2m+1$ and $s=\lfloor 9k/10\rfloor$.
+The following estimate gives a common scale for three path counts.
+
+\begin{lemma}\label{lem:scale}
+If $m$ is sufficiently large and $L=\fall{s-4}{m-4}^2$, then
+$L>e^{k/4}H_k$.
+\end{lemma}
+\begin{proof}
+For $0\le i<m-4$ we have $s-4-i\ge 3(2m-i)/4$ once $m$ is large.
+Indeed the difference is at least $3m/10-i/4-5$. Hence
+\[
+ \frac{L}{H_k}
+ \ge 2(3/4)^{2(m-4)}\frac{(2m)!}{((m+4)!)^2}
+ \ge \frac{2(9/4)^m}{(2m+1)(m+4)^8}.
+\]
+The last step uses $\binom{2m}{m}\ge 4^m/(2m+1)$ and
+$(m+4)!/m!\le(m+4)^4$. Since $\log(9/4)>1/2$, this exceeds
+$e^{(2m+1)/4}$ for all sufficiently large $m$.
+\end{proof}
+
+We give the path counts explicitly to track their dependence on the core
+sizes. They are variants of the completions in \cite[Sections~2--3]{HLYC}.
+
+\begin{lemma}\label{lem:paths}
+Let $S,T$ be disjoint vertex sets. Each of the following hypotheses yields
+the indicated lower bound on $X_k$, for $m\ge4$ and sets large enough for
+the specified choices.
+\begin{enumerate}
+\item If $uv$ is blue inside $S$ and every pair in $S$ has at least $h$
+common blue neighbors in $T$, the bound is $\fall{|S|-2}{m-1}\fall{h}{m}$.
+\item Suppose $S,T$ are red cliques, and two vertex-disjoint red paths of
+lengths $d_1,d_2\in\{1,2\}$ join $S$ to $T$, with all internal vertices
+outside $S\cup T$. The bound is
+$\fall{|S|-2}{m-d_1-1}\fall{|T|-2}{m-d_2}$.
+\item Suppose the cut between $S,T$ is blue. Suppose there is a blue path
+$uzv$, with $z$ outside $S\cup T$, $u\notin T$, and $v\notin S$.
+If $u$ is blue to every vertex in $T$ and $v$ is blue to every vertex in
+$S$, the bound is $\fall{|T|-1}{m-1}\fall{|S|-1}{m-1}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In the first case, place $m-1$ ordered vertices of $S\setminus\{u,v\}$
+between $u$ and $v$. Fill each of the $m$ gaps successively with a common
+blue neighbor in $T$, avoiding earlier choices. Close with $vu$. Traversing
+this fixed edge from $v$ to $u$ recovers the choices.
+
+In the second case, traverse the first path from $S$ to $T$ and the second
+in reverse. Join their ends by a path of length $m+1-d_2$ inside $T$ and
+one of length $m-d_1$ inside $S$. Choosing their internal vertices in order
+gives the claimed product. The four lengths sum to $2m+1$, and the directed
+first path fixes the traversal of the cycle.
+
+In the third case, go from $u$ to $v$ through $m-1$ ordered vertices of
+$T\setminus\{v\}$ interleaved with $m-1$ of $S\setminus\{u\}$, starting
+in $T$. Close with $vzu$. The vertices are distinct and the ordered subpath
+$vzu$ determines the traversal.
+\end{proof}
+
+\begin{lemma}\label{lem:structure}
+There is an absolute $c>0$ such that for every sufficiently large odd $k$,
+every $N\ge2k-1$, and every coloring with $X_k\le e^{ck}H_k$, a color
+exchange if necessary gives a partition of the whole host into two red
+cliques, each of size at least $s$. All red cut edges, if any, share a vertex.
+\end{lemma}
+\begin{proof}
+Fix $\lambda=10^{-4}$. Apply \cite[Proposition~2, equation~(33)]{HLYC}
+at surplus zero. It supplies $g>0$ such that every coloring of $K_{2k-1}$
+with fewer than $e^{gk}H_k$ cycles is $\lambda$-near-split, for all
+sufficiently large odd $k$. This means there is a partition $A,B$ with
+both sizes at least $(1/2-\lambda)(2k-1)$ and, up to a color exchange,
+red density at least $1-\lambda$ within each part and blue density at least
+$1-\lambda$ across. Take $c=\min\{g/2,1/8\}$. Any completion producing
+at least $L$ cycles now contradicts the hypothesis, by Lemma~\ref{lem:scale}.
+In particular this holds for each product in Lemma~\ref{lem:paths} whenever
+its two upper arguments are at least $s-4$. Both lengths then lie between
+$m-4$ and $m$, and each extra factor is at least one.
+
+\smallskip\noindent\emph{Finding a core in one restriction.}
+Choose any $2k-1$ vertices. Every cycle there survives in the host, so the
+restriction has the partition $A,B$ just described. From each part delete
+the vertices having red degree into the opposite part greater than one
+hundredth of its size. The red cut density is at most $\lambda$, hence at
+most a $100\lambda$ fraction of each part is lost. The original sizes lie
+between $.99k$ and $1.01k$ for large $k$. The retained sets $S,T$ each
+have size at least $.99^2k>.98k$. Any two vertices in one retained part
+have at least $.98k-2(1.01k)/100>.95k$ common blue neighbors in the other.
+An internal blue edge contradicts Lemma~\ref{lem:paths}(1). Thus both
+sets are red cliques. Two disjoint red cut edges contradict
+Lemma~\ref{lem:paths}(2). In a bipartite graph with no two disjoint edges,
+a nonempty edge set has a common end. Indeed, an edge avoiding the common
+end of two incident edges cannot meet both on the opposite side.
+Set aside one common end if necessary. The resulting cliques $A_0,B_0$
+have sizes at least $.98k-1$ and an entirely blue cut.
+
+\smallskip\noindent\emph{Attaching the other vertices.}
+Now consider \emph{all} vertices outside $A_0\cup B_0$, including those
+outside the original restriction. If $z$ has blue neighbors $u\in A_0$ and
+$v\in B_0$, Lemma~\ref{lem:paths}(3) applies. Thus each $z$ is fully red
+to at least one core. Call it a connector if it has a red neighbor in both
+cores. Every other outside vertex is fully red to one core and fully blue
+to the other.
+
+We can set aside at most one vertex so that every remaining outside vertex
+has this uniform pattern. If there is just one connector, set it aside.
+If there are several, designate for each a core to which it is fully red.
+Suppose two connectors, $x,y$, designate $A_0,B_0$, respectively. Fix a
+red neighbor of $x$ in $B_0$ and a red neighbor of $y$ in $A_0$. In
+each designated core choose a red neighbor distinct from the endpoint
+already fixed there. This gives two disjoint red paths of length two
+between the cores, contradicting Lemma~\ref{lem:paths}(2). All designated
+cores are therefore the same, say $A_0$. For distinct connectors $x,y$,
+their red neighborhoods in $B_0$ admit no distinct representatives, since
+pairing such representatives with distinct vertices of $A_0$ gives the
+same contradiction. Two nonempty sets without distinct
+representatives are the same singleton. Consequently all connectors have
+the same sole red neighbor in $B_0$. Set that vertex aside. If there are
+no connectors, set nothing aside.
+
+Write $A_1,B_1$ for the remaining cores. They each have size at least
+$.98k-2$. Place each remaining outside vertex with its fully red core,
+forming parts $P\supseteq A_1$ and $Q\supseteq B_1$. Every vertex of $P$
+is blue to $B_1$. A blue edge in $P$ therefore gives
+Lemma~\ref{lem:paths}(1) with $h=|B_1|$. The corresponding argument for
+$Q$ shows that $P,Q$ are red cliques. If one vertex $z$ was set aside in
+the connector step, blue neighbors $u\in P$, $v\in Q$ would again give
+Lemma~\ref{lem:paths}(3), using $S=A_1$ and $T=B_1$. Place $z$ in a part
+to which it is fully red. This accounts also for the earlier vertex
+removed in passing to $A_0,B_0$, since it was processed as an outside
+vertex. Finally apply Lemma~\ref{lem:paths}(2) to two putative disjoint
+red cut edges of the full partition. Their exclusion proves the common-end
+assertion. All core sizes used here exceed $s$ for sufficiently large $k$.
+\end{proof}
+
+\section{Counting the gap}\label{sec:comparison}
+\begin{lemma}\label{lem:star}
+Suppose the vertex set is partitioned into red cliques of sizes $p,q\ge2$,
+with exactly $d$ red cut edges incident to a single vertex on the $p$-side.
+Then
+\begin{equation}\label{eq:star}
+ X_k=H_k\left(\binom pk+\binom qk\right)+\binom d2\fall{q-2}{k-3}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The blue graph is bipartite. Each $k$-set in either red clique supports
+$k!/(2k)=H_k$ cycles. A red cycle using the cut crosses it a positive even
+number of times and uses the common end just once. It therefore uses exactly
+two cut edges. Fix their two leaves as an unordered pair and traverse them
+in a prescribed order along the path in the $q$-clique. The $k-3$ internal
+vertices of this path determine the cycle. This proves~\eqref{eq:star},
+including the cases $d\le1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:window}]
+Lemma~\ref{lem:star} gives witnesses for both $F$ and $F+D$. To bring
+these into the range of Lemma~\ref{lem:structure}, put $f(0)=0$ and
+$f(u)=(1+u)\log(1+u)-u\log u$ for $u>0$. This function is continuous
+at zero and increasing. Choose $0<\varepsilon<1$ with
+$f(\varepsilon)<c/2$. If $0\le N-(2k-1)\le\varepsilon k$, then
+$k\le a\le(1+\varepsilon)k$. For $a>k$, the term with index $k$ in
+the binomial expansion of $(k/a+1-k/a)^a$ is at most one. Thus
+\[
+ \binom ak\le\frac{a^a}{k^k(a-k)^{a-k}}
+    =\exp\!\left(kf\!\left(\frac{a-k}{k}\right)\right)
+    \le e^{ck/2}.
+\]
+The bound holds at $a=k$ as well. Moreover
+\[
+ \frac{H_k\binom ak}{\fall{a-2}{k-3}}
+   =\frac{a(a-1)(a-k+1)}{2k}\ge1.
+\]
+Since $D\le\fall{a-2}{k-3}$, we have $F+D\le 3H_k e^{ck/2}\le H_k e^{ck}$
+for sufficiently large $k$. The choice of $k_0$ is independent of $N$ in
+the stated range.
+
+Take any coloring with $X_k\le F+D$. By Lemma~\ref{lem:structure} its
+cliques and cut have the form in Lemma~\ref{lem:star}. To compare clique
+sizes, write the larger first and transfer vertices one at a time from
+the smaller to the larger, beginning at $(a,b)$. Pascal's identity shows
+that the successive increases in the sum of the two binomial coefficients
+are nondecreasing. The first is
+\[
+ \binom{a}{k-1}-\binom{b-1}{k-1}
+ \ge\binom{b}{k-1}-\binom{b-1}{k-1}=\binom{b-1}{k-2}.
+\]
+The first increase in the internal count alone exceeds $D$, since
+\[
+ \frac{H_k\binom{b-1}{k-2}}{D}=\frac{(k-1)(b-1)}{2}>1.
+\]
+Thus the clique sizes must be $a,b$. Both are at least $k-1$, so
+$\fall{q-2}{k-3}$ is positive and strictly increasing with $q$ on this
+range. In~\eqref{eq:star} equality at $F$ requires $d=0$ or $1$.
+Connectivity distinguishes these colorings. The split has a disconnected
+red graph, and both color graphs of the bridge are connected. For $d\ge2$
+the increment is at least $D$, with equality precisely for $d=2$ and
+$q=b$. Permutations within each clique identify all such choices, and when
+$a=b$ the two sides are interchangeable. At the threshold $(a,b)=(k,k-1)$,
+so~\eqref{eq:FD} gives $F=H_k$ and $D=(k-3)!$.
+\end{proof}
+
+\section{The finite classification}\label{sec:finite}
+The finite proof uses an upper bound from two explicit colorings and a
+complete enumeration through that bound. Its starting point is the empty
+graph. In particular, the finite values are independent of the asymptotic
+cutoff in Theorem~\ref{thm:window}.
+
+\subsection{Witnesses and caps}
+Number the vertices from $0$ to $N-1$, and let $A$ comprise the first
+$a$ vertices. For $\Star$ the red cut edges are $\{0,a\},\{0,a+1\}$.
+For $\Match$ they are $\{0,a\},\{1,a+1\}$. In the latter case every
+mixed cycle uses both specified edges. Orient the first one from $A$ to
+$B$ to determine the traversal. If the within-$A$ path has length $j$,
+the within-$B$ path has length $k-2-j$. Their internal vertices can be
+chosen independently in order, giving the matching increment
+\begin{equation}\label{eq:match}
+ J=\sum_{j=1}^{k-3}\fall{a-2}{j-1}\fall{b-2}{k-3-j}.
+\end{equation}
+Since $F$ and $U_N=F+\min(D,J)$ are distinct attainable counts on every
+target host, a classification through $U_N$ determines the first two
+values. For $k=5$, equation~\eqref{eq:match} gives $J=N-4$, while
+$D=(b-2)(b-3)$. Both increments are $6$ at $N=10$. At $N=12$ the
+increments are $8$ for the matching and $12$ for the star.
+
+For each $k$ initialize a cap $C_n$ to $U_n$ at each target order and to
+zero elsewhere, up to the largest target $n_{\max}$. For $n$ running
+from $n_{\max}$ down to $1$, replace
+\begin{equation}\label{eq:cap}
+ C_{n-1}\ \longleftarrow\
+ \max\!\left(C_{n-1},
+       \left\lfloor\frac{C_n\max(n-k,0)}{n}\right\rfloor\right).
+\end{equation}
+For $n\ge k$, a cycle survives exactly $n-k$ of the $n$ one-vertex
+deletions. Thus if $X_k(G)\le C_n$, some deletion has count at most
+$\lfloor C_n(n-k)/n\rfloor$. For $n<k$ all counts are zero. The downward
+pass ensures that every coloring to be retained has at least one parent
+within the preceding cap.
+
+\subsection{Exact extensions and equivalence}
+Regard the red edges as an ordinary graph $G$ and the blue edges as its
+complement. Write $w_R(i,j)$ and $w_B(i,j)$ for the numbers of simple
+paths of length $k-2$ of each color between two fixed old vertices. For a new
+vertex with red neighborhood $U\subseteq V(G)$, the new count is
+\begin{equation}\label{eq:extensions}
+ X_k(G)+\sum_{\{i,j\}\subseteq U}w_R(i,j)
+       +\sum_{\{i,j\}\subseteq V(G)\setminus U}w_B(i,j).
+\end{equation}
+Deleting the new vertex from a cycle through it leaves precisely one path
+between its two neighbors. Giving the pair a fixed order orients that
+path uniquely. The verifier reserves the target vertex and recursively
+chooses unused vertices along the path. With two edges left, it counts
+unused common neighbors of the current vertex and target. All operations
+in~\eqref{eq:extensions} use integers.
+
+Two vertices are twins if their transposition fixes the red graph, that
+is, if their rows agree outside those two vertices. With equality included,
+this is an equivalence relation, since conjugating two transpositions
+$(uv)$ and $(vw)$ gives $(uw)$. Every permutation within a twin class is
+an automorphism. Consequently the extension loop tries each possible
+\emph{number} of red neighbors in each twin class, taking initial segments
+as representatives. The path weights in~\eqref{eq:extensions} depend only
+on the two endpoint classes. For class counts $r_i$ in $U$, the
+multiplicity of a red weight is $\binom{r_i}{2}$ within class $i$ and
+$r_ir_j$ across classes $i,j$. The complementary counts give the blue
+weights. Once a partial sum exceeds the cap, all remaining contributions
+are nonnegative and the child may be discarded.
+
+To identify equivalent children, store a full adjacency matrix in a
+canonical order. Begin with the single cell of all vertices. Refine each
+ordered cell by the vectors of neighbor counts into all current cells,
+ordering the resulting subcells lexicographically by their vectors.
+Repeat to stability. In the first cell meeting more than one twin class,
+individualize a vertex as the first singleton in that cell and recurse.
+Branch once per twin class meeting the cell, taking the least returned
+matrix. Transpositions of twins within the cell identify all the omitted
+branches. When every cell consists of twins, each internal ordering
+produces the same matrix. Refinement and the choice of branching cell
+commute with relabeling, and relabeling permutes the branches up to these
+transpositions. Induction on the number of further individualizations
+therefore gives the same matrix for isomorphic graphs. Conversely, equal
+matrices exhibit an isomorphism by matching their positions. Encode the
+color graph with fewer edges, using the smaller of both canonical matrices
+in a tie. This implements equivalence under color exchange as well.
+
+\subsection{Completeness and the computed classes}
+Starting with the unique empty coloring and count zero, extend every stored
+representative, keep the children through the next cap, and merge equal
+canonical matrices. By induction the level at order $n$ contains exactly
+the equivalence classes with count at most $C_n$. Indeed, for any such
+coloring choose a parent supplied by~\eqref{eq:cap}. A relabeling and
+possible color exchange carry that parent to its stored representative.
+The missing vertex now specifies a neighborhood of a type tried by the
+extension loop. Equation~\eqref{eq:extensions} accepts it, and its key
+represents the original coloring. Conversely, each retained matrix
+represents an actual extension whose exact count passes the cap.
+
+\begin{proof}[Computational conclusion of Theorem~\ref{thm:finite}]
+For $C_5$ run the induction through order 18, for $C_7$ through order 16,
+and for $C_9$ through order 18.
+At each target order retain from the computed level those entries through
+$U_N$. Compare this entire dictionary of matrices and scores with that of
+the explicit witnesses through $U_N$. For each witness a separate count
+starts at the smallest vertex on the cycle, visits only larger vertices
+until closing, and divides by two for the directions. This checks the assigned scores independently of the path
+weights.
+
+The dictionaries agree in all sixteen cases. For example, the $C_9$
+enumeration retains $11{,}881$ classes on nine vertices at cap zero. On
+seventeen vertices its propagated cap is $22{,}680$, with four retained
+classes. Exactly three survive the cutoff $U_{17}=20{,}880$, namely
+$\Split$, $\Bridge$, and $\Star$. At $N=18$ the cap is $45{,}360$ and
+there are again exactly these three classes. The two formulas and all
+the returned equivalence classes give Table~\ref{tab:finite}.
+\end{proof}
+
+The accompanying \texttt{scripts/verify.py} implements the enumeration
+using the Python standard library. The transcript \texttt{scripts/results.txt}
+records each cap and class count, including intermediate orders. The Lean
+file \texttt{OddCycleRamseyMultiplicity.lean} checks the conversion from
+ordered traversals to the balanced split formula, the factorial form of
+the star increment, the threshold specialization, and both numerical
+values on each row.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

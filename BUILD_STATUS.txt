@@ -1,0 +1,48 @@
+Linear-Surplus Ramsey Multiplicity and Exact Stability for Odd Cycles
+Yuanhongde Wang | ORCID 0009-0002-0915-1481 | 7 December 2026
+
+PAPER  PASS
+  pdfTeX 1.40.25 and BibTeX 0.99d (TeX Live 2023/Debian).
+  From paper/:
+    pdflatex -halt-on-error main.tex && bibtex main && pdflatex -halt-on-error main.tex && pdflatex -halt-on-error main.tex
+  All four commands exited 0. Repeated from just main.tex and references.bib.
+  Final logs: 0 errors, 0 warnings, 0 unresolved references or citations,
+  0 overfull or underfull boxes. The PDF has 7 pages and 4 bibliography entries.
+  The 16 rows extracted from the PDF match the verified counts and classes.
+  arXiv v2 authors and Proposition 2 (33), surplus zero, checked at
+    https://arxiv.org/abs/2609.07285v2
+    https://arxiv.org/html/2609.07285v2#S5.SS3
+  Ting Huang, Junying Lu, Jiabao Yang, and Yaojun Chen.
+
+LEAN  PASS
+  Lean 4.33.1. Mathlib revision 0df444a360eaa60ab8c11dca51a86af692955474.
+  From the repository root:
+    PATH="$HOME/.elan/bin:$PATH" lake --dir "$HOME/open-math-agents/.oma/formal-conjectures" env lean lean/OddCycleRamseyMultiplicity.lean
+  The installed project was mounted read-only for this run.
+  Exit 0. Warnings 0. Placeholders 0. Axiom reports for all 22 theorems.
+  Union of reported axioms: [propext, Classical.choice, Quot.sound].
+  Scope: six general counting identities and sixteen finite numerical pairs.
+  The structural lemma and asymptotic extremality are proved in the manuscript.
+
+FINITE ENUMERATION  PASS
+  CPython 3.12.3, standard library, assertions enabled, one BLAS thread.
+  From the repository root in Bash:
+    set -o pipefail
+    OPENBLAS_NUM_THREADS=1 python3 -B scripts/verify.py | diff -u scripts/results.txt -
+  Python and diff both exited 0. The transcript matches the supplied probe
+  byte for byte, including every intermediate cap and retained class count.
+  The finite lower bounds and all equality classes follow from the exhaustive
+  one-vertex extensions through those caps.
+
+METADATA  PASS
+  CITATION.cff validated against the CFF 1.2.0 schema.
+  Zenodo metadata parsed. Creator, ORCID, publication/preprint, and cc-by-4.0
+  checked. DOI pending. The correspondence draft is local.
+  Manuscript: CC BY 4.0. Verification software: MIT.
+
+SHA-256 OF DELIVERED FILES
+14d20c1be4052d6ce294f4030c242c3052d6a8d3e88e51edc892bc1a02ab91a5  paper/main.pdf
+5b74f05aa990c67d131a7773515908187011ce9743c3c237a92e0757758bc36c  lean/OddCycleRamseyMultiplicity.lean
+6a5609aff64657db289750a6478035b754071a0ca95e31b422614361059452cb  lean/verification.log
+33034985b077a03812999feb1b70670bf3c73735edc799186313597dde10750c  scripts/verify.py
+a3ac4dc10e8db5f336ef1c086cc217a9e67062f1f53d766206fc76828bc9c69b  scripts/results.txt

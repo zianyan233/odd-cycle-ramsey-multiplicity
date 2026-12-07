@@ -1,0 +1,28 @@
+{
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "title": "Linear-Surplus Ramsey Multiplicity and Exact Stability for Odd Cycles",
+  "creators": [
+    {
+      "name": "Wang, Yuanhongde",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "description": "For all sufficiently large odd k, the balanced split coloring minimizes monochromatic k-cycles up to an absolute linear surplus above the Ramsey threshold. The preprint determines the exact second multiplicity and its unique extremizer throughout this range. An exhaustive finite enumeration classifies the first two values and all equality cases on sixteen hosts. The accompanying Lean proofs verify the counting identities.",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "math.CO",
+    "Ramsey multiplicity",
+    "odd cycles",
+    "extremal colorings",
+    "stability",
+    "exhaustive enumeration"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://arxiv.org/abs/2609.07285v2",
+      "relation": "cites",
+      "scheme": "url"
+    }
+  ]
+}

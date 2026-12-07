@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "For the mathematical results, please cite the preprint in preferred-citation."
+type: software
+title: "Linear-Surplus Ramsey Multiplicity and Exact Stability for Odd Cycles"
+authors:
+  - family-names: Wang
+    given-names: Yuanhongde
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "Linear-Surplus Ramsey Multiplicity and Exact Stability for Odd Cycles"
+  authors:
+    - family-names: Wang
+      given-names: Yuanhongde
+      orcid: "https://orcid.org/0009-0002-0915-1481"
+  year: 2026
+  notes: "Preprint, 7 December 2026."
